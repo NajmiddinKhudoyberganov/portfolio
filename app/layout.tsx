@@ -20,8 +20,6 @@ export const metadata: Metadata = {
   description: profile.intro,
 };
 
-const links = ["about", "skills", "experience", "projects", "education", "contact"];
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -33,13 +31,6 @@ export default function RootLayout({
             <a href="#top">
               <strong>{profile.name}</strong>
             </a>
-            <ul>
-              {links.map((link) => (
-                <li key={link}>
-                  <a href={`#${link}`}>{link}</a>
-                </li>
-              ))}
-            </ul>
           </nav>
         </header>
         {children}

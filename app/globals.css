@@ -27,7 +27,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .nav .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 16px; }
 .nav a { color: var(--on-stage); text-decoration: none; }
 .nav a:hover { color: var(--gold); }
-.nav ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
 
 /* Bosh qism */
 .hero-band { background: var(--stage); color: var(--on-stage); }
@@ -107,3 +106,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .below .contacts a { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 6px; text-align: center; text-decoration: none; }
 .below .contacts a:hover { border-color: var(--gold); }
 @media (max-width: 800px) { .tabbar { grid-template-columns: repeat(2, 1fr); } }
+
+/* CV tugmasi */
+.resume { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 12px 22px; background: #111827; color: #fff; border: 1px solid #2a3346; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.resume:hover { border-color: var(--gold); }
+.resume:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.resume svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
