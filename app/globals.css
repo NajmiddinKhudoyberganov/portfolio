@@ -108,8 +108,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .below .contacts a:hover { border-color: var(--gold); }
 
 /* CV tugmasi */
-.resume { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 12px 22px; background: #111827; color: #fff; border: 1px solid #2a3346; border-radius: 8px; font-weight: 600; text-decoration: none; }
-.resume:hover { border-color: var(--gold); }
+.resume { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 12px 22px; background: var(--stage); color: var(--on-stage); border: 1px solid var(--gold); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.resume:hover { background: var(--gold); color: var(--stage); }
 .resume:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .resume svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .project summary::after { content: "Details"; font-size: 1rem; color: var(--accent); }

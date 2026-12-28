@@ -22,6 +22,12 @@ export function About() {
   return (
     <Section id="about" title="About me">
       <p>{profile.about}</p>
+      <a className="resume" href="/cv.pdf" download="Najmiddin_Khudoyberganov_CV.pdf">
+        Get my Resume
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m0 0-4-4m4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+        </svg>
+      </a>
     </Section>
   );
 }
