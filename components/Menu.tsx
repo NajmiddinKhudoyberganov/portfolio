@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 const tabs = [
   ["about", "Who am I?"],
   ["skills", "Technical skills"],
-  ["experience", "Experience"],
   ["projects", "Projects"],
   ["education", "Education"],
   ["contact", "Contact"],

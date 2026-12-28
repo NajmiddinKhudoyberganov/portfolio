@@ -5,7 +5,6 @@ import { Children, useEffect, useRef, useState } from "react";
 const tabs = [
   "about",
   "skills",
-  "experience",
   "projects",
   "education",
   "contact",

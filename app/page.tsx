@@ -5,7 +5,6 @@ import {
   About,
   Contact,
   Education,
-  Experience,
   Skills,
 } from "../components/Sections";
 
@@ -16,7 +15,6 @@ export default function Home() {
       <Tabs>
         <About />
         <Skills />
-        <Experience />
         <Projects />
         <Education />
         <Contact />

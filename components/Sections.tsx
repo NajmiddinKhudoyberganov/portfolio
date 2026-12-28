@@ -1,4 +1,3 @@
-import TechList from "./TechList";
 import { profile } from "../data/profile";
 
 function Section({
@@ -22,49 +21,21 @@ export function About() {
   return (
     <Section id="about" title="About me">
       <p>{profile.about}</p>
-      <a className="resume" href="/cv.pdf" download="Najmiddin_Khudoyberganov_CV.pdf">
-        Get my Resume
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3" />
-        </svg>
-      </a>
     </Section>
   );
 }
 
-const strengths = [
-  { title: "Problem Solving", path: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z" },
-  { title: "Performance Optimization", path: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z" },
-  { title: "Responsive Design", path: "M3 5h18v11H3zM8 20h8M12 16v4" },
-];
-
 export function Skills() {
   return (
-    <Section id="skills" title="Technical Skills">
-      <div className="skills-card">
-        <p>
-          The tools and technologies behind my work: what I use to build, solve
-          problems, and turn ideas into working software.
-        </p>
-
-        <ul className="strengths">
-          {strengths.map(({ title, path }) => (
-            <li key={title}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d={path} />
-              </svg>
-              {title}
-            </li>
-          ))}
-        </ul>
-
+    <Section id="skills" title="Skills">
+      <dl className="skills">
         {Object.entries(profile.skills).map(([group, items]) => (
-          <div key={group} className="skill-group">
-            <h3>{group}</h3>
-            <TechList items={items} />
+          <div key={group} style={{ display: "contents" }}>
+            <dt>{group}</dt>
+            <dd>{items.join(", ")}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </Section>
   );
 }
@@ -90,6 +61,7 @@ export function Education() {
         <div key={edu.degree} className="item">
           <h3>{edu.degree}</h3>
           <span>{[edu.school, edu.year].filter(Boolean).join(", ")}</span>
+          <p>GPA: {edu.gpa}</p>
         </div>
       ))}
     </Section>
@@ -110,7 +82,9 @@ export function Contact() {
       <ul className="contacts">
         {links.map((link) => (
           <li key={link.label}>
-            <a href={link.href}>{link.label}</a>
+            <a href={link.href} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
           </li>
         ))}
       </ul>

@@ -19,7 +19,7 @@ export const profile = {
     Frontend: ["HTML", "CSS", "JavaScript", "HBS", "React Native", "Expo"],
     Backend: ["Python", "Django", "Node.js", "Express"],
     Databases: ["PostgreSQL", "MongoDB", "MySQL", "Mongoose"],
-    Tools: ["Git", "GitHub", "Linux"],
+    Tools: ["Git", "GitHub", "Linux", "Postman","pythonanywhere","vercel"],
     Languages: ["Uzbek: Native", "English: B2 (Upper-Intermediate)"],
   },
 
@@ -65,7 +65,8 @@ export const profile = {
     {
       degree: "BSc in Software Engineering",
       school: "Urgench State University",
-      year: "2026",
+      year: "Sep 2022 – Jun 2026",
+      gpa: "4.5/5.0",
     },
   ],
 
