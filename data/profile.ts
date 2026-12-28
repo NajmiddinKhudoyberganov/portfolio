@@ -12,7 +12,7 @@ export const profile = {
   intro:
     "I build web applications with Python and Django, and I enjoy working on what happens behind the scenes.",
   about:
-    "I am a 22-year-old developer with a Bachelor's degree in Software Engineering from Urgench State University (2026, GPA 4.5/5.0). My English level is B2, and my next goal is a Master's degree in Software Engineering in Germany. I am also interested in mathematics and chess.",
+    "I am a 22-year-old developer with a Bachelor's degree in Software Engineering from Urgench State University (2026, GPA 4.5/5.0). My English level is B2. I am also interested in mathematics and chess.",
 
   skills: {
     Languages: ["Python"],

@@ -52,14 +52,18 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .section p { max-width: 65ch; }
 
 /* Ko'nikmalar */
-.skill-group { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
-.skill-group h3 { font-size: 1rem; color: var(--muted); }
+.skills-card { background: #20222f; color: #d5d9e3; border: 1px solid #343747; border-radius: 16px; padding: clamp(20px, 4vw, 36px); }
+.skills-card > p { color: #a3a8b8; }
+.strengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-block: 28px 32px; list-style: none; }
+.strengths li { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 16px; background: #272937; border: 1px solid #363949; border-radius: 16px; color: #fff; font-weight: 600; text-align: center; line-height: 1.35; }
+.strengths svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.skill-group { padding-block: 20px; }
+.skill-group + .skill-group { border-top: 1px solid #343747; }
+.skill-group:last-child { padding-bottom: 0; }
+.skill-group h3 { font-size: 1.1rem; margin-bottom: 14px; }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
-.tags li { display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
-.tags li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.skill-group:nth-child(2) li::before { background: var(--ok); }
-.skill-group:nth-child(3) li::before { background: #c2410c; }
-.skill-group:nth-child(4) li::before { background: #7c3aed; }
+.tags li { display: flex; align-items: center; gap: 8px; padding: 7px 16px; background: #272937; border: 1px solid #3a3d4e; border-radius: 999px; }
+.tags svg { width: 16px; height: 16px; fill: currentColor; }
 
 /* Loyihalar */
 .endpoint { border-bottom: 1px solid var(--line); }
@@ -76,7 +80,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .contacts { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
 
 @media (max-width: 720px) {
-  .hero, .section, .skill-group { grid-template-columns: 1fr; gap: 20px; }
+  .hero, .section { grid-template-columns: 1fr; gap: 20px; }
+  .strengths { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

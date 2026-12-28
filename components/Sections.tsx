@@ -1,3 +1,11 @@
+import {
+  siDjango,
+  siGit,
+  siGithub,
+  siPostgresql,
+  siPython,
+  type SimpleIcon,
+} from "simple-icons";
 import { profile } from "../data/profile";
 
 function Section({
@@ -25,17 +33,58 @@ export function About() {
   );
 }
 
+const icons: Record<string, SimpleIcon> = {
+  Python: siPython,
+  Django: siDjango,
+  PostgreSQL: siPostgresql,
+  Git: siGit,
+  GitHub: siGithub,
+};
+
+const strengths = [
+  { title: "Problem Solving", path: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z" },
+  { title: "Performance Optimization", path: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z" },
+  { title: "Responsive Design", path: "M3 5h18v11H3zM8 20h8M12 16v4" },
+];
+
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <dl className="skills">
+    <Section id="skills" title="Technical Skills">
+      <div className="skills-card">
+        <p>
+          The tools and technologies behind my work: what I use to build, solve
+          problems, and turn ideas into working software.
+        </p>
+
+        <ul className="strengths">
+          {strengths.map(({ title, path }) => (
+            <li key={title}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={path} />
+              </svg>
+              {title}
+            </li>
+          ))}
+        </ul>
+
         {Object.entries(profile.skills).map(([group, items]) => (
-          <div key={group} style={{ display: "contents" }}>
-            <dt>{group}</dt>
-            <dd>{items.join(", ")}</dd>
+          <div key={group} className="skill-group">
+            <h3>{group}</h3>
+            <ul className="tags">
+              {items.map((item) => (
+                <li key={item}>
+                  {icons[item] && (
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={icons[item].path} />
+                    </svg>
+                  )}
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
-      </dl>
+      </div>
     </Section>
   );
 }
