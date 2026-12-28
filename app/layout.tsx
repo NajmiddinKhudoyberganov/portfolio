@@ -29,7 +29,7 @@ export default function RootLayout({
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <header className="nav">
-          <nav className="container">
+          <nav>
             <a href="#top">
               <strong>{profile.name}</strong>
             </a>

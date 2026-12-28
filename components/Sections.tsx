@@ -29,7 +29,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="container section">
+    <section id={id} className="section">
       <h2>{title}</h2>
       <div>{children}</div>
     </section>

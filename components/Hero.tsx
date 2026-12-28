@@ -9,7 +9,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero-band">
-      <div className="container hero">
+      <div className="hero">
         <div>
           <h1>{profile.name}</h1>
           <p>{profile.intro}</p>
