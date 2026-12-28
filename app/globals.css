@@ -17,6 +17,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (max-width: 1040px) { html { scroll-padding-top: 112px; } }
 body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -27,10 +28,14 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .nav .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 16px; }
 .nav a { color: var(--on-stage); text-decoration: none; }
 .nav a:hover { color: var(--gold); }
+.nav .container { align-items: center; padding-block: 12px; }
+.menu { display: flex; gap: 6px; max-width: 100%; overflow-x: auto; }
+.menu a { padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+.menu a[aria-current] { background: var(--gold); color: var(--stage); font-weight: 600; }
 
 /* Bosh qism */
 .hero-band { background: var(--stage); color: var(--on-stage); }
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: 48px 64px; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; padding-block: 24px 64px; }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.08; margin-bottom: 20px; }
 .hero p { color: var(--on-stage-muted); max-width: 46ch; font-size: 1.1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -92,10 +97,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 
 /* Pastki qism: tablar */
 .below { --text: var(--on-stage); --muted: var(--on-stage-muted); --line: #3a3036; --surface: #1f191c; --accent: var(--gold); --ok: #6fd3a7; min-height: 100vh; padding-block: 24px 64px; background: var(--stage); color: var(--text); border-top: 1px solid var(--line); }
-.tabbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 24px; }
-.tabbar a { display: grid; place-items: center; padding: 14px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); text-align: center; text-decoration: none; }
-.tabbar a:hover { border-color: var(--gold); }
-.tabbar a[aria-current] { background: var(--gold); border-color: var(--gold); color: var(--stage); font-weight: 600; }
 .below .section { display: block; padding: clamp(20px, 4vw, 48px); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .below .section h2 { font-size: 2rem; margin-bottom: 20px; }
 .below .skills-card { background: none; border: 0; padding: 0; color: var(--text); }
@@ -105,7 +106,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .below .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .below .contacts a { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 6px; text-align: center; text-decoration: none; }
 .below .contacts a:hover { border-color: var(--gold); }
-@media (max-width: 800px) { .tabbar { grid-template-columns: repeat(2, 1fr); } }
 
 /* CV tugmasi */
 .resume { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 12px 22px; background: #111827; color: #fff; border: 1px solid #2a3346; border-radius: 8px; font-weight: 600; text-decoration: none; }

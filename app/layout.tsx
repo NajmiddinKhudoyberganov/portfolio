@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { profile } from "../data/profile";
+import Menu from "../components/Menu";
 import "./globals.css";
 
 const sans = IBM_Plex_Sans({
@@ -31,6 +32,7 @@ export default function RootLayout({
             <a href="#top">
               <strong>{profile.name}</strong>
             </a>
+            <Menu />
           </nav>
         </header>
         {children}

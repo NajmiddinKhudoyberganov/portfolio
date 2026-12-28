@@ -1,4 +1,5 @@
 import Image from "next/image";
+import TechTyper from "./TechTyper";
 import { profile } from "../data/profile";
 
 export default function Hero() {
@@ -11,8 +12,12 @@ export default function Hero() {
     <section id="top" className="hero-band">
       <div className="container hero">
         <div>
+          <p className="hello">Hi, I’m</p>
           <h1>{profile.name}</h1>
-          <p>{profile.intro}</p>
+          <p>
+            The backstage engineer of the web. Building with{" "}
+            <TechTyper words={["Python", "Django", "Node.js", "Express", "PostgreSQL", "React Native"]} />
+          </p>
           <div className="actions">
             <a className="button" href="#contact">Contact me</a>
             <a className="button ghost" href={profile.contacts.github}>GitHub</a>
