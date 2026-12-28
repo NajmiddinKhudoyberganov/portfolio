@@ -112,3 +112,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .resume:hover { border-color: var(--gold); }
 .resume:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .resume svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Loyiha kartalari */
+.project { padding-block: 24px; }
+.project h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.project .tags { margin-block: 14px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 20px; }

@@ -7,22 +7,23 @@ export default function Projects() {
       <h2>Projects</h2>
       <div>
         {profile.projects.map((project) => (
-          <details key={project.slug} className="endpoint">
-            <summary>
-              <span className="method">GET</span>
-              <span className="path">/projects/{project.slug}</span>
-              <strong>{project.name}</strong>
-            </summary>
-            <div className="endpoint-body">
-              <p>{project.description}</p>
-              <TechList items={project.stack} />
+          <article key={project.slug} className="endpoint project">
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <TechList items={project.stack} />
+            <div className="project-links">
               {project.link && (
                 <a href={project.link} target="_blank" rel="noreferrer">
-                  View project
+                  {project.link.includes("expo.dev") ? "App build" : "Live site"} ↗
+                </a>
+              )}
+              {project.code && (
+                <a href={project.code} target="_blank" rel="noreferrer">
+                  Code ↗
                 </a>
               )}
             </div>
-          </details>
+          </article>
         ))}
       </div>
     </section>

@@ -4,6 +4,7 @@ export type Project = {
   description: string;
   stack: string[];
   link: string;
+  code?: string;
 };
 
 export const profile = {
@@ -19,30 +20,36 @@ export const profile = {
     Backend: ["Python", "Django", "Node.js", "Express"],
     Databases: ["PostgreSQL", "MongoDB", "MySQL", "Mongoose"],
     Tools: ["Git", "GitHub", "Linux"],
-    Spoken: ["English (B2)"],
+    Languages: ["Uzbek: Native", "English: B2 (Upper-Intermediate)"],
   },
 
   projects: [
     {
+      slug: "imo-ishora",
+      name: "Imo Ishora",
+      description:
+        "Helps people learn sign language through video lessons by category, fast word search and quizzes that track progress. Used by 40 people.",
+      stack: ["Django", "PostgreSQL"],
+      link: "https://imoishora.pythonanywhere.com",
+      code: "https://github.com/NajmiddinKhudoyberganov/imo_ishora_project",
+    },
+    {
       slug: "elnur-edu",
       name: "Elnur Edu",
-      description: "A website for an offline learning center.",
+      description:
+        "Helps a learning center manage students, groups, subjects and payments, see unpaid balances and export reports to Excel.",
       stack: ["Python", "Django"],
-      link: "",
+      link: "https://elnuredu.pythonanywhere.com",
+      code: "https://github.com/NajmiddinKhudoyberganov/Elnur_edu",
     },
     {
       slug: "english-app",
       name: "English Learning App",
-      description: "A mobile app for learning English.",
+      description:
+        "Helps learners study over 9,000 English words across five levels with flashcards, quizzes and video lessons. Used by 60 people.",
       stack: ["Expo", "React Native"],
-      link: "",
-    },
-    {
-      slug: "sign-language",
-      name: "Imo Ishora",
-      description: "A sign language web project.",
-      stack: ["Django", "PostgreSQL"],
-      link: "",
+      link: "https://expo.dev/accounts/sharifboy/projects/english58/builds/3e0aceae-30cf-4453-b681-ad1ec889b172",
+      code: "https://github.com/NajmiddinKhudoyberganov/Englishlearningapp",
     },
   ] as Project[],
 

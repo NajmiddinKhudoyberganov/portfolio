@@ -30,7 +30,7 @@ export default function RootLayout({
         <header className="nav">
           <nav className="container">
             <a href="#top">
-              <strong>{profile.name}</strong>
+              <strong>Najmiddin</strong>
             </a>
             <Menu />
           </nav>
