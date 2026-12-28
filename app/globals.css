@@ -1,26 +1,67 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --text: #17212b;
+  --muted: #5b6875;
+  --line: #d5dce3;
+  --accent: #2447d8;
+  --ok: #127a52;
+  --sans: var(--font-sans, "IBM Plex Sans"), system-ui, sans-serif;
+  --mono: var(--font-mono, "IBM Plex Mono"), ui-monospace, monospace;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.container { width: min(1040px, 100% - 40px); margin-inline: auto; }
+
+/* Menyu */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 16px; }
+.nav a { color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+.nav ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+
+/* Bosh qism */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding-block: 88px; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.1; margin-bottom: 12px; }
+.hero p { color: var(--muted); max-width: 48ch; }
+.response { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.response-head { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.85rem; }
+.response pre { padding: 16px; font-family: var(--mono); font-size: 0.85rem; overflow-x: auto; }
+.status { color: var(--ok); }
+
+/* Bo'limlar */
+.section { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding-block: 48px; border-top: 1px solid var(--line); }
+.section h2 { font-size: 1.25rem; }
+
+.skills { display: grid; grid-template-columns: 130px 1fr; gap: 10px 16px; }
+.skills dt { color: var(--muted); }
+
+/* Loyihalar */
+.endpoint { border-bottom: 1px solid var(--line); }
+.endpoint summary { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 0; cursor: pointer; list-style: none; }
+.endpoint summary::-webkit-details-marker { display: none; }
+.endpoint summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; color: var(--muted); }
+.endpoint[open] summary::after { content: "−"; }
+.method { font-family: var(--mono); font-size: 0.8rem; color: var(--ok); }
+.path { font-family: var(--mono); font-size: 0.9rem; overflow-wrap: anywhere; }
+.endpoint-body { padding-bottom: 20px; }
+.endpoint-body p { margin-bottom: 8px; }
+
+.item + .item { margin-top: 24px; }
+.item span { color: var(--muted); }
+.contacts { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+
+@media (max-width: 720px) {
+  .hero, .section { grid-template-columns: 1fr; gap: 20px; }
+  .hero { padding-block: 48px; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
