@@ -60,4 +60,31 @@ export function Education() {
       {profile.education.map((edu) => (
         <div key={edu.degree} className="item">
           <h3>{edu.degree}</h3>
-          <span>{[edu.school, edu.year].filter(Boolean).join(",
+          <span>{[edu.school, edu.year].filter(Boolean).join(", ")}</span>
+        </div>
+      ))}
+    </Section>
+  );
+}
+
+export function Contact() {
+  const { email, github, telegram, linkedin } = profile.contacts;
+  const links = [
+    { label: "Email", href: email && `mailto:${email}` },
+    { label: "GitHub", href: github },
+    { label: "Telegram", href: telegram },
+    { label: "LinkedIn", href: linkedin },
+  ].filter((link) => link.href);
+
+  return (
+    <Section id="contact" title="Contact">
+      <ul className="contacts">
+        {links.map((link) => (
+          <li key={link.label}>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
