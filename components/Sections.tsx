@@ -1,9 +1,20 @@
 import {
+  siCss,
   siDjango,
+  siExpo,
+  siExpress,
   siGit,
   siGithub,
+  siHandlebarsdotjs,
+  siHtml5,
+  siJavascript,
+  siMongodb,
+  siMongoose,
+  siMysql,
+  siNodedotjs,
   siPostgresql,
   siPython,
+  siReact,
   type SimpleIcon,
 } from "simple-icons";
 import { profile } from "../data/profile";
@@ -34,9 +45,20 @@ export function About() {
 }
 
 const icons: Record<string, SimpleIcon> = {
+  HTML: siHtml5,
+  CSS: siCss,
+  JavaScript: siJavascript,
+  HBS: siHandlebarsdotjs,
+  "React Native": siReact,
+  Expo: siExpo,
   Python: siPython,
   Django: siDjango,
+  "Node.js": siNodedotjs,
+  Express: siExpress,
   PostgreSQL: siPostgresql,
+  MongoDB: siMongodb,
+  MySQL: siMysql,
+  Mongoose: siMongoose,
   Git: siGit,
   GitHub: siGithub,
 };

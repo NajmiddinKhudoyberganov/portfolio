@@ -15,9 +15,9 @@ export const profile = {
     "I am a 22-year-old developer with a Bachelor's degree in Software Engineering from Urgench State University (2026, GPA 4.5/5.0). My English level is B2. I am also interested in mathematics and chess.",
 
   skills: {
-    Languages: ["Python"],
-    Frameworks: ["Django"],
-    Databases: ["PostgreSQL"],
+    Frontend: ["HTML", "CSS", "JavaScript", "HBS", "React Native", "Expo"],
+    Backend: ["Python", "Django", "Node.js", "Express"],
+    Databases: ["PostgreSQL", "MongoDB", "MySQL", "Mongoose"],
     Tools: ["Git", "GitHub"],
     Spoken: ["English (B2)"],
   },
