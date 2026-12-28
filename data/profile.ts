@@ -18,7 +18,7 @@ export const profile = {
     Frontend: ["HTML", "CSS", "JavaScript", "HBS", "React Native", "Expo"],
     Backend: ["Python", "Django", "Node.js", "Express"],
     Databases: ["PostgreSQL", "MongoDB", "MySQL", "Mongoose"],
-    Tools: ["Git", "GitHub"],
+    Tools: ["Git", "GitHub", "Linux"],
     Spoken: ["English (B2)"],
   },
 
