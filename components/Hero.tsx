@@ -5,7 +5,7 @@ import { profile } from "../data/profile";
 export default function Hero() {
   const response = {
     role: profile.role,
-    stack: [...profile.skills.Backend.slice(0, 2), profile.skills.Databases[0]],
+    stack: ["Python", "Linux", "Node.js", "PostgreSQL"],
   };
 
   return (
