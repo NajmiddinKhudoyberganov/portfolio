@@ -1,4 +1,5 @@
 import { profile } from "../data/profile";
+import SkillList from "./SkillList";
 
 function Section({
   id,
@@ -32,7 +33,9 @@ export function Skills() {
         {Object.entries(profile.skills).map(([group, items]) => (
           <div key={group} style={{ display: "contents" }}>
             <dt>{group}</dt>
-            <dd>{items.join(", ")}</dd>
+            <dd>
+              <SkillList items={items} />
+            </dd>
           </div>
         ))}
       </dl>
