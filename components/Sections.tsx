@@ -1,22 +1,4 @@
-import {
-  siCss,
-  siDjango,
-  siExpo,
-  siExpress,
-  siGit,
-  siGithub,
-  siHandlebarsdotjs,
-  siHtml5,
-  siJavascript,
-  siMongodb,
-  siMongoose,
-  siMysql,
-  siNodedotjs,
-  siPostgresql,
-  siPython,
-  siReact,
-  type SimpleIcon,
-} from "simple-icons";
+import TechList from "./TechList";
 import { profile } from "../data/profile";
 
 function Section({
@@ -29,7 +11,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="section">
+    <section id={id} className="container section">
       <h2>{title}</h2>
       <div>{children}</div>
     </section>
@@ -43,25 +25,6 @@ export function About() {
     </Section>
   );
 }
-
-const icons: Record<string, SimpleIcon> = {
-  HTML: siHtml5,
-  CSS: siCss,
-  JavaScript: siJavascript,
-  HBS: siHandlebarsdotjs,
-  "React Native": siReact,
-  Expo: siExpo,
-  Python: siPython,
-  Django: siDjango,
-  "Node.js": siNodedotjs,
-  Express: siExpress,
-  PostgreSQL: siPostgresql,
-  MongoDB: siMongodb,
-  MySQL: siMysql,
-  Mongoose: siMongoose,
-  Git: siGit,
-  GitHub: siGithub,
-};
 
 const strengths = [
   { title: "Problem Solving", path: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z" },
@@ -92,18 +55,7 @@ export function Skills() {
         {Object.entries(profile.skills).map(([group, items]) => (
           <div key={group} className="skill-group">
             <h3>{group}</h3>
-            <ul className="tags">
-              {items.map((item) => (
-                <li key={item}>
-                  {icons[item] && (
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d={icons[item].path} />
-                    </svg>
-                  )}
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <TechList items={items} />
           </div>
         ))}
       </div>

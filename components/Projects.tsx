@@ -1,25 +1,28 @@
+import TechList from "./TechList";
 import { profile } from "../data/profile";
 
 export default function Projects() {
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="container section">
       <h2>Projects</h2>
-      <div className="projects">
+      <div>
         {profile.projects.map((project) => (
-          <article key={project.slug} className="project">
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <ul className="tags">
-              {project.stack.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noreferrer">
-                View project
-              </a>
-            )}
-          </article>
+          <details key={project.slug} className="endpoint">
+            <summary>
+              <span className="method">GET</span>
+              <span className="path">/projects/{project.slug}</span>
+              <strong>{project.name}</strong>
+            </summary>
+            <div className="endpoint-body">
+              <p>{project.description}</p>
+              <TechList items={project.stack} />
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noreferrer">
+                  View project
+                </a>
+              )}
+            </div>
+          </details>
         ))}
       </div>
     </section>
